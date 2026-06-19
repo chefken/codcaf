@@ -72,7 +72,7 @@ ul {
   border-radius: var(--radius-sm);
 }
 
-/* Utility: visually hide but keep for screen readers */
+/* Visually hide but keep for screen readers */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -80,4 +80,42 @@ ul {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ---- Scroll reveal ----
+   JS toggles .is-visible via IntersectionObserver. Element starts
+   slightly lowered + faded, settles into place once on-screen. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stagger children inside a revealed group */
+.reveal-group > * { transition-delay: calc(var(--stagger, 0) * 80ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---- Grain texture ----
+   Faint noise over flat color fields — keeps the forest-green and cream
+   blocks from reading as flat digital fills. Subtle on purpose. */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

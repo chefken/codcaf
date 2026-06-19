@@ -44,23 +44,24 @@
     <section class="hero container">
       <div class="hero__grid">
         <div>
-          <p class="eyebrow">Custom Wedding Cakes · Kottayam</p>
-          <h1 class="fs-900" style="font-size:var(--fs-900);">Cakes worth the centerpiece.</h1>
-          <p class="fs-500" style="font-size:var(--fs-500); margin-block:var(--space-3);">
+          <p class="eyebrow hero-anim">Custom Wedding Cakes · Kottayam</p>
+          <h1 class="hero-anim" style="font-size:var(--fs-900);">Cakes worth the centerpiece.</h1>
+          <p class="hero-anim" style="font-size:var(--fs-500); margin-block:var(--space-3);">
             Handcrafted wedding cakes, signature pastries, and an all-day cafe menu —
             made fresh at our Chalukunnu and Kanjikuzhi kitchens.
           </p>
-          <div style="display:flex; gap:var(--space-2); flex-wrap:wrap;">
+          <div class="hero-anim" style="display:flex; gap:var(--space-2); flex-wrap:wrap;">
             <a href="#cakes" class="btn btn--primary">View signature cakes</a>
             <a href="#enquire" class="btn btn--ghost">Enquire for a wedding</a>
           </div>
         </div>
 
-        <div class="img-placeholder img-placeholder--hero" role="img" aria-label="Photo placeholder: tiered custom wedding cake, finished with gold leaf detail">
+        <div class="img-placeholder img-placeholder--hero hero-anim" style="animation-delay:160ms;" role="img" aria-label="Photo placeholder: tiered custom wedding cake, finished with gold leaf detail">
           <!-- TODO: replace with real photo, e.g. <img src="assets/hero-cake.jpg" alt="..."> -->
           Photo: signature wedding cake<br>(swap for real photography)
         </div>
       </div>
+      <span class="scroll-cue" aria-hidden="true"></span>
     </section>
 
     <!-- Signature drip divider: hero (cream) -> cakes section (cream), subtle -->
@@ -74,14 +75,14 @@
     </svg>
 
     <!-- ======================= SIGNATURE CAKES ======================= -->
-    <section class="section section--contrast" id="cakes">
+    <section class="section section--contrast grain" id="cakes">
       <div class="container">
-        <div class="section__head">
+        <div class="section__head reveal">
           <p class="eyebrow" style="color:var(--color-gold);">Our Signature Cakes</p>
           <h2 style="font-size:var(--fs-800); color:var(--color-cream);">Three ways we get asked to do it again.</h2>
         </div>
 
-        <div class="cake-row">
+        <div class="cake-row reveal">
           <article class="cake-row__item">
             <div class="cake-card">
               <div class="img-placeholder img-placeholder--card" role="img" aria-label="Photo placeholder: Vancho cake slice">
@@ -130,7 +131,7 @@
     <!-- ======================= CAFE MENU ======================= -->
     <section class="section" id="menu">
       <div class="container menu-tabs">
-        <div class="section__head">
+        <div class="section__head reveal">
           <p class="eyebrow">From the Cafe</p>
           <h2 style="font-size:var(--fs-800);">Bakery in the morning, kitchen by noon.</h2>
         </div>
@@ -140,10 +141,11 @@
         <input type="radio" name="menu-tab" id="tab-savory">
         <input type="radio" name="menu-tab" id="tab-drinks">
 
-        <div class="menu-tabs__list" role="tablist" aria-label="Menu categories">
+        <div class="menu-tabs__list reveal" role="tablist" aria-label="Menu categories">
           <label for="tab-bakery">Bakery</label>
           <label for="tab-savory">Savory</label>
           <label for="tab-drinks">Drinks</label>
+          <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
         </div>
 
         <div class="menu-panels">
@@ -178,7 +180,7 @@
 
     <!-- ======================= ABOUT STRIP ======================= -->
     <section class="section" id="about">
-      <div class="container about-strip">
+      <div class="container about-strip reveal">
         <div>
           <p class="eyebrow">Since day one</p>
           <h2 style="font-size:var(--fs-800);">Baked the way a neighbourhood remembers.</h2>
@@ -197,12 +199,12 @@
     <!-- ======================= LOCATIONS ======================= -->
     <section class="section" id="locations">
       <div class="container">
-        <div class="section__head">
+        <div class="section__head reveal">
           <p class="eyebrow">Visit Us</p>
           <h2 style="font-size:var(--fs-800);">Two kitchens, one standard.</h2>
         </div>
 
-        <div class="locations-grid">
+        <div class="locations-grid reveal">
           <article class="location-card">
             <h3 style="font-size:var(--fs-700);">Chalukunnu</h3>
             <p><!-- TODO: real address --> Chalukunnu, Kottayam, Kerala</p>
@@ -227,8 +229,8 @@
     </section>
 
     <!-- ======================= CTA ENQUIRY ======================= -->
-    <section class="section section--contrast cta-band" id="enquire">
-      <div class="container">
+    <section class="section section--contrast cta-band grain" id="enquire">
+      <div class="container reveal">
         <p class="eyebrow" style="color:var(--color-gold);">Planning a wedding?</p>
         <h2 style="font-size:var(--fs-800); color:var(--color-cream); max-width:30ch; margin-inline:auto;">
           Let's design the cake everyone talks about after.
