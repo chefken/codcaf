@@ -1,0 +1,183 @@
+/* ==========================================================================
+   LAYOUT — structural grids and section shells. Mobile-first throughout:
+   base rules = phone, min-width media queries layer up to tablet/desktop.
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+/* ---- Header ---- */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: transparent;
+  transition: background-color var(--duration-med) var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  background: var(--color-cream);
+  box-shadow: 0 1px 0 0 rgb(43 40 35 / 0.08);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-3);
+}
+
+.main-nav__list {
+  display: none; /* hidden on mobile, toggled via .is-open */
+  gap: var(--space-4);
+}
+
+.main-nav__list.is-open {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  background: var(--color-cream);
+  padding: var(--space-3);
+  box-shadow: 0 8px 24px rgb(43 40 35 / 0.1);
+}
+
+@media (min-width: 768px) {
+  .nav-toggle { display: none; }
+  .main-nav__list {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+/* ---- Hero — asymmetric grid, photo-led, not the centered-hero default ---- */
+.hero {
+  padding-block: var(--space-6) var(--space-7);
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 0.85fr 1.15fr; /* text narrower, photo dominant */
+    align-items: center;
+    gap: var(--space-6);
+  }
+}
+
+/* ---- Section shell ---- */
+.section {
+  padding-block: var(--space-7);
+}
+
+.section--contrast {
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+
+.section__head {
+  max-width: 42ch;
+  margin-bottom: var(--space-5);
+}
+
+/* ---- Signature cakes — horizontal scroll on mobile, grid on desktop ---- */
+.cake-row {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block-end: var(--space-2);
+  scrollbar-width: thin;
+}
+
+.cake-row__item {
+  flex: 0 0 80%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .cake-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: visible;
+  }
+  .cake-row__item { flex: initial; }
+}
+
+/* ---- Cafe menu — tabbed panels ---- */
+.menu-tabs__list {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-gold-soft);
+}
+
+.menu-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 700px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-5);
+  }
+}
+
+/* ---- About strip — asymmetric, breaks the grid rhythm on purpose ---- */
+.about-strip {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .about-strip {
+    grid-template-columns: 0.55fr 0.45fr;
+    align-items: center;
+  }
+  .about-strip__media { order: 2; } /* image right on desktop, text leads */
+}
+
+/* ---- Locations ---- */
+.locations-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 700px) {
+  .locations-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- CTA band ---- */
+.cta-band {
+  text-align: center;
+  padding-block: var(--space-7);
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  background: var(--color-forest-dark);
+  color: var(--color-cream);
+  padding-block: var(--space-6) var(--space-4);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 700px) {
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+}

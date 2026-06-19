@@ -1,0 +1,51 @@
+/* ==========================================================================
+   TOKENS — single source of truth for brand values.
+   Change a hex/font/space here, it cascades through the whole site.
+   ========================================================================== */
+
+:root {
+  /* ---- Color ---- */
+  --color-forest:        #1B3A2B; /* primary — nav, headings, CTAs */
+  --color-forest-dark:   #0F2419; /* footer, deep contrast bands */
+  --color-cream:         #F7F2E9; /* page background */
+  --color-cream-card:    #FBF7F0; /* card surfaces, slightly lighter than bg */
+  --color-gold:          #C9A35C; /* accent — dividers, hovers, icing-drip motif */
+  --color-gold-soft:     #DFC58E; /* tints, subtle borders */
+  --color-charcoal:      #2B2823; /* body text — soft black, not pure #000 */
+  --color-white:         #FFFFFF;
+
+  /* ---- Type ---- */
+  --font-display: "Fraunces", serif;
+  --font-body:    "Plus Jakarta Sans", sans-serif;
+
+  --fs-900: clamp(2.5rem, 5vw + 1rem, 4.5rem);   /* hero headline */
+  --fs-800: clamp(2rem, 3vw + 1rem, 3rem);       /* section headings */
+  --fs-700: clamp(1.5rem, 1.5vw + 1rem, 2rem);   /* card titles */
+  --fs-500: 1.125rem;                            /* lead/body-large */
+  --fs-400: 1rem;                                /* body */
+  --fs-300: 0.875rem;                            /* captions, labels */
+
+  --lh-tight: 1.1;
+  --lh-normal: 1.6;
+
+  /* ---- Spacing scale (fluid) ---- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+
+  /* ---- Layout ---- */
+  --max-width: 1240px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-med: 400ms;
+}

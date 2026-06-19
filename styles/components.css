@@ -1,0 +1,193 @@
+/* ==========================================================================
+   COMPONENTS — reusable, scoped UI pieces.
+   ========================================================================== */
+
+/* ---- Eyebrow label ---- */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--fs-300);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-2);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-400);
+  font-weight: 600;
+  transition: transform var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+
+.btn--primary {
+  background: var(--color-forest);
+  color: var(--color-cream);
+}
+.btn--primary:hover { background: var(--color-forest-dark); transform: translateY(-2px); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-forest);
+  border: 1px solid var(--color-forest);
+}
+.btn--ghost:hover { background: var(--color-forest); color: var(--color-cream); }
+
+.btn--on-dark {
+  background: var(--color-gold);
+  color: var(--color-forest-dark);
+}
+.btn--on-dark:hover { background: var(--color-gold-soft); transform: translateY(-2px); }
+
+/* ---- Logo / wordmark ---- */
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-forest);
+}
+.logo span { color: var(--color-gold); }
+
+/* ---- Nav toggle (hamburger) ---- */
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem;
+}
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--color-forest);
+  transition: transform var(--duration-fast) var(--ease-out), opacity var(--duration-fast);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.main-nav__list a {
+  font-weight: 500;
+}
+.main-nav__list a:hover { color: var(--color-gold); }
+
+/* ---- Image placeholder ----
+   Swap these for real <img>/<picture> once photography is shot.
+   Keeps aspect ratio so layout doesn't jump when real photos drop in. */
+.img-placeholder {
+  background: linear-gradient(135deg, var(--color-gold-soft), var(--color-forest));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: var(--fs-300);
+  text-align: center;
+  padding: var(--space-2);
+}
+.img-placeholder--hero { aspect-ratio: 4 / 5; }
+.img-placeholder--card { aspect-ratio: 1 / 1; }
+.img-placeholder--wide { aspect-ratio: 16 / 9; }
+
+/* ---- Cake card ---- */
+.cake-card {
+  background: var(--color-cream-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  height: 100%;
+}
+.cake-card__title {
+  font-size: var(--fs-700);
+  margin-block: var(--space-2) var(--space-1);
+}
+.cake-card__link {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-weight: 600;
+  color: var(--color-forest);
+  border-bottom: 1px solid var(--color-gold);
+}
+
+/* ---- Menu tabs (radio-driven, no JS required) ---- */
+.menu-tabs input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+
+.menu-tabs__list label {
+  padding: var(--space-2) var(--space-3);
+  font-weight: 600;
+  color: var(--color-charcoal);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.menu-tabs input:checked + label {
+  color: var(--color-forest);
+  border-color: var(--color-gold);
+}
+
+.menu-panel { display: none; }
+
+#tab-bakery:checked ~ .menu-panels #panel-bakery,
+#tab-savory:checked ~ .menu-panels #panel-savory,
+#tab-drinks:checked ~ .menu-panels #panel-drinks {
+  display: block;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid rgb(43 40 35 / 0.08);
+}
+.menu-item__price {
+  font-weight: 600;
+  color: var(--color-forest);
+  white-space: nowrap;
+}
+
+/* ---- Location card ---- */
+.location-card {
+  background: var(--color-cream-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+}
+.location-card__map {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-block: var(--space-2);
+  aspect-ratio: 16 / 9;
+}
+.location-card__map iframe { width: 100%; height: 100%; border: 0; }
+
+/* ---- Signature element: the icing-drip divider ----
+   The one deliberate flourish — a hand-drawn drip line, like icing
+   trailing off a cake edge. Sits at section transitions. aria-hidden:
+   purely decorative, conveys no content. */
+.drip-divider {
+  display: block;
+  width: 100%;
+  height: 40px;
+  color: var(--color-cream); /* fill follows currentColor, set per-context */
+}
+.drip-divider--on-forest { color: var(--color-forest); }
+.drip-divider--on-cream { color: var(--color-cream); }
+
+/* ---- Footer links ---- */
+.footer-grid h3 {
+  font-family: var(--font-body);
+  font-size: var(--fs-300);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-2);
+}
+.footer-grid li { margin-bottom: var(--space-1); }
+.footer-grid a:hover { color: var(--color-gold); }
